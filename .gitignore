@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+counters.db
+counters.db-journal
+counters.db-wal
+counters.db-shm
+*.log
+.DS_Store
+.env

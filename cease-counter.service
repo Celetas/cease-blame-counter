@@ -1,0 +1,17 @@
+[Unit]
+Description=Cease Blame Counter (Twitch URL Fetch)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/cease-counter
+Environment=PATH=/opt/cease-counter/venv/bin
+Environment=SECRET_KEY=change-me-to-a-long-random-string
+Environment=ADMIN_PASSWORD=Flabbergastic42!
+ExecStart=/opt/cease-counter/venv/bin/gunicorn -w 1 -b 127.0.0.1:8000 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
