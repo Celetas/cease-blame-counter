@@ -293,9 +293,15 @@ ADMIN_PAGE = """
     </div>
 
     <div class="box">
-        <h3>Bot Command Example</h3>
+        <h3>Bot Command Examples</h3>
         <p><strong>Nightbot:</strong></p>
         <code>!addcom !blame $(urlfetch https://YOUR-URL/count?channel=$(channel))</code>
+        <p><strong>Streamlabs Chatbot ($readapi):</strong></p>
+        <code>$readapi(https://YOUR-URL/count?channel=$mychannel)</code>
+        <p><strong>Just the number:</strong></p>
+        <code>$readapi(https://YOUR-URL/number)</code>
+        <p><strong>JSON API:</strong></p>
+        <code>https://YOUR-URL/api/count?channel=CHANNEL</code>
     </div>
 </body>
 </html>
@@ -337,6 +343,54 @@ def count():
 
     response_text = template.replace("{count}", str(new_count))[:390]
     return Response(response_text, mimetype="text/plain; charset=utf-8")
+
+# ---------- JSON / simple API endpoints ----------
+@app.route("/api")
+@app.route("/api/count")
+def api_count():
+    """JSON API for bots that can parse structured data.
+    Also useful for debugging. Increments the global counter.
+    """
+    channel = sanitize_channel(
+        request.args.get("channel") or request.args.get("id") or "default"
+    )
+    override = request.args.get("message")
+
+    with lock:
+        with db() as conn:
+            new_count = increment_global(conn)
+
+            if override:
+                template = override
+            else:
+                row = conn.execute(
+                    "SELECT message_template FROM channel_messages WHERE channel = ?",
+                    (channel,)
+                ).fetchone()
+                template = row["message_template"] if row else DEFAULT_MESSAGE
+
+    if "{count}" not in template:
+        template = template + " ({count})"
+
+    message = template.replace("{count}", str(new_count))[:390]
+
+    return {
+        "count": new_count,
+        "message": message,
+        "channel": channel,
+        "template": template,
+    }
+
+@app.route("/api/number")
+@app.route("/number")
+def api_number():
+    """Plain-text endpoint that returns only the new count number.
+    Useful for Streamlabs $readapi or similar.
+    """
+    with lock:
+        with db() as conn:
+            new_count = increment_global(conn)
+    return Response(str(new_count), mimetype="text/plain; charset=utf-8")
 
 # ---------- Protected admin actions ----------
 @app.route("/setmessage", methods=["POST"])
