@@ -19,6 +19,8 @@ lock = threading.Lock()
 
 def init_db():
     conn = sqlite3.connect(DB_FILE)
+    # Set WAL mode outside of any transaction
+    conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("""
         CREATE TABLE IF NOT EXISTS global_counter (
             id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -32,7 +34,6 @@ def init_db():
             message_template TEXT NOT NULL
         )
     """)
-    conn.execute("PRAGMA journal_mode=WAL")
     conn.commit()
     conn.close()
 
