@@ -294,12 +294,21 @@ ADMIN_PAGE = """
 
     <div class="box">
         <h3>Bot Command Examples</h3>
-        <p><strong>Nightbot / Streamlabs ($readapi) – number only:</strong></p>
-        <code>$readapi(https://YOUR-URL/count)</code>
-        <p><strong>Full custom message:</strong></p>
-        <code>$readapi(https://YOUR-URL/message?channel=$mychannel)</code>
-        <p><strong>JSON API:</strong></p>
-        <code>https://YOUR-URL/api/count?channel=CHANNEL</code>
+        <p><strong>Just the number (all bots):</strong></p>
+        <code>https://YOUR-URL/count</code>
+        <p><strong>Custom channel message:</strong></p>
+        <code>https://YOUR-URL/channel?channel=CHANNELNAME</code>
+        <hr>
+        <p><strong>Nightbot:</strong></p>
+        <code>!addcom !blame $(urlfetch https://YOUR-URL/channel?channel=$(channel))</code>
+        <p><strong>Streamlabs Chatbot:</strong></p>
+        <code>$readapi(https://YOUR-URL/channel?channel=$mychannel)</code>
+        <p><strong>StreamElements:</strong></p>
+        <code>${urlfetch https://YOUR-URL/channel?channel=${channel}}</code>
+        <p><strong>MixItUp:</strong></p>
+        <code>$webrequest(https://YOUR-URL/channel?channel=$channel)</code>
+        <p><strong>Streamer.bot:</strong></p>
+        <code>%urlfetch:https://YOUR-URL/channel?channel=%channel%</code>
     </div>
 </body>
 </html>
@@ -328,8 +337,8 @@ def count():
             new_count = increment_global(conn)
     return Response(str(new_count), mimetype="text/plain; charset=utf-8")
 
-@app.route("/message")
-def message():
+@app.route("/channel")
+def channel_message():
     """Plain-text endpoint that returns the full custom message with the new count.
     """
     channel = sanitize_channel(
