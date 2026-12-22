@@ -296,20 +296,20 @@ ADMIN_PAGE = """
     <div class="box">
         <h3>Bot Command Examples</h3>
         <p><strong>Just the number (all bots):</strong></p>
-        <code>https://YOUR-URL/count</code>
+        <code>https://blame.sircease.tv/count</code>
         <p><strong>Custom channel message:</strong></p>
-        <code>https://YOUR-URL/channel?channel=CHANNELNAME</code>
+        <code>https://blame.sircease.tv/channel?channel=CHANNELNAME</code>
         <hr>
         <p><strong>Nightbot:</strong></p>
-        <code>!addcom !blame $(urlfetch https://YOUR-URL/channel?channel=$(channel))</code>
+        <code>!addcom !blame $(urlfetch https://blame.sircease.tv/channel?channel=$(channel))</code>
         <p><strong>Streamlabs Chatbot:</strong></p>
-        <code>$readapi(https://YOUR-URL/channel?channel=$mychannel)</code>
+        <code>$readapi(https://blame.sircease.tv/channel?channel=$mychannel)</code>
         <p><strong>StreamElements:</strong></p>
-        <code>${urlfetch https://YOUR-URL/channel?channel=${channel}}</code>
+        <code>${urlfetch https://blame.sircease.tv/channel?channel=${channel}}</code>
         <p><strong>MixItUp:</strong></p>
-        <code>$webrequest(https://YOUR-URL/channel?channel=$channel)</code>
+        <code>$webrequest(https://blame.sircease.tv/channel?channel=$channel)</code>
         <p><strong>Streamer.bot:</strong></p>
-        <code>%urlfetch:https://YOUR-URL/channel?channel=%channel%</code>
+        <code>%urlfetch:https://blame.sircease.tv/channel?channel=%channel%</code>
     </div>
 </body>
 </html>
